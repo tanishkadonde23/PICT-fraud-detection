@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trusta | Secure Transaction</title>
+
+    <!-- ✅ CSS must be loaded like this -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>💳 Trusta</h1>
+    <p>Smart Protection for Every Transaction</p>
+
+    <form id="transactionForm">
+
+        <label>User ID</label>
+        <input type="text" id="user_id" required>
+
+        <label>Transaction Amount (₹)</label>
+        <input type="number" id="amount" required>
+
+        <label>Transaction Type</label>
+        <select id="tx_type">
+            <option value="shopping">Shopping</option>
+            <option value="transfer">Transfer</option>
+            <option value="recharge">Recharge</option>
+        </select>
+
+        <label>Location (City)</label>
+        <input type="text" id="location" required>
+
+        <label>Device ID</label>
+        <input type="text" id="device" required>
+
+        <label>Is this a new device?</label>
+        <select id="new_device">
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+        </select>
+
+        <button type="submit">Make Transaction</button>
+    </form>
+
+    <!-- ✅ THIS WAS MISSING / NOT VISIBLE -->
+    <div id="result"></div>
+</div>
+
+<!-- ✅ JS must be loaded like this AND at bottom -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

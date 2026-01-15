@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trusta Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🛡️ Trusta – Admin Dashboard</h1>
+
+    <table border="1" width="100%" cellpadding="8">
+        <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Amount</th>
+            <th>Type</th>
+            <th>Location</th>
+            <th>Device</th>
+            <th>Status</th>
+            <th>Risk</th>
+            <th>Reasons</th>
+        </tr>
+
+        {% for tx in transactions %}
+        <tr>
+            <td>{{ tx.id }}</td>
+            <td>{{ tx.user_id }}</td>
+            <td>₹{{ tx.amount }}</td>
+            <td>{{ tx.transaction_type }}</td>
+            <td>{{ tx.location }}</td>
+            <td>{{ tx.device }}</td>
+            <td>
+                {% if tx.status == "BLOCKED" %}
+                    🔴 {{ tx.status }}
+                {% elif tx.status == "WARNING" %}
+                    🟡 {{ tx.status }}
+                {% else %}
+                    🟢 {{ tx.status }}
+                {% endif %}
+            </td>
+            <td>{{ tx.risk_score }}</td>
+            <td>{{ tx.reasons }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>
